@@ -1,0 +1,12 @@
+categorie,iso_25012,colonne,n_lignes,pct,criticite,regle_metier_violee,strategie_traitement
+N1 Doublons,Unicite,trade_id,200,2.23,HAUTE,trade_id doit etre unique (cle primaire Murex),"drop_duplicates(subset=""trade_id"") en conservant la ligne la plus recente (max trade_date/settlement_date)"
+N1 Sentinelles,Completude,"volatility_30d,credit_rating,country_risk",2545,28.44,HAUTE,"Sentinelles ""N/A"",""#N/A"",""-"",""0.0"",""99999"" utilisees comme marqueurs NaN",pd.read_csv(na_values=[...]) des l'import ; sentinelles colonne-specifiques traitees apres
+N1 Casse/Format,Validite,asset_class,3133,35.01,MOYENNE,"asset_class doit appartenir a {equity, bond, derivative, fx}","Mapping referentiel (EQ/Equity/EQUITY -> equity, DERIV/OPT -> derivative, FOREX/FX -> fx, FI/Fixed Income -> bond)"
+N1 Valeurs manquantes,Completude,"credit_rating,volatility_30d",2569,28.7,HAUTE,Valeurs manquantes sur credit_rating et volatility_30d,"credit_rating: mode groupe counterparty_id + flag; volatility_30d: mediane groupee (asset_class, sector) + flag"
+N2 Coherence dates,Coherence,settlement_date,81,0.91,HAUTE,T+2 : settlement_date >= trade_date (impossible de regler avant le trade),Recalcul settlement_date = trade_date + 2 jours ouvres
+N2 Incoherence marche,Coherence,bid/ask,121,1.35,HAUTE,bid < ask sinon opportunite d'arbitrage (impossible),"Inversion (bid, ask) = (ask, bid) apres verification du spread"
+N2 Calcul errone,Exactitude,mid_price,329,3.68,MOYENNE,mid_price = (bid + ask) / 2 par definition,Recalcul mid_price = (bid + ask) / 2 apres correction bid/ask
+N2 Prix hors fourchette,Validite,price,270,3.02,HAUTE,Prix d'execution hors fourchette bid/ask +/-0.5% : operationnellement impossible,"Winsorisation sur [lo, hi] ; suppression si ecart > 5% avec log"
+N2 Notional negatif,Validite,notional_eur,42,0.47,HAUTE,notional_eur > 0 sauf position short explicitement flaggee,Suppression si aucun flag short ; sinon abs() + colonne is_short
+N3 Contradiction,Coherence,credit_rating/default_flag,97,1.08,CRITIQUE,Une contrepartie AAA/AA/A ne peut pas etre en defaut - contamine la cible,"Rebasculer credit_rating vers ""D"" (source = defaut observe) OU exclure de l'entrainement avec flag audit"
+N3 Outliers multivaries,Exactitude,"price,volume_j,volatility_30d",155,1.73,MOYENNE,Prix extreme sur instrument a faible volume - pattern suspect non detectable en univarie,Isolation Forest (contamination=2%) + revue manuelle ; flag outlier_mv

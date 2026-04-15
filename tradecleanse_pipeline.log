@@ -1,0 +1,21 @@
+2026-04-15 14:56:44,752 | INFO | ============================================================
+2026-04-15 14:56:44,753 | INFO | TRADECLEANSE - Pipeline Livrable 2
+2026-04-15 14:56:44,753 | INFO | ============================================================
+2026-04-15 14:56:44,769 | INFO | [EXTRACT Bloomberg] 8950 lignes, 9 colonnes
+2026-04-15 14:56:44,802 | INFO | [EXTRACT Murex] 8950 lignes, 9 colonnes
+2026-04-15 14:56:44,840 | INFO | [EXTRACT Refinitiv] 8950 lignes, 8 colonnes
+2026-04-15 14:56:44,871 | INFO | [CONSOLIDATE] 10150 lignes, 21 colonnes
+2026-04-15 14:56:44,971 | INFO | [01_sentinelles] 10150 -> 10150 (+0) nan_total=2831 | replaced=1429
+2026-04-15 14:56:45,049 | INFO | [02_doublons] 10150 -> 8750 (+1400) exact=1400 | trade_id_dupes=0
+2026-04-15 14:56:45,088 | INFO | [03_types] 8750 -> 8750 (+0) trade_date=0 | settlement_date=0 | bid=0 | ask=0 | mid_price=0 | price=0 | notional_eur=0 | quantity=0 | volume_j=0 | volatility_30d=1199 | country_risk=0 | default_flag=0
+2026-04-15 14:56:45,097 | INFO | [04_asset_class] 8750 -> 8750 (+0) non_mapped_to_nan=205 | distinct=['bond', 'derivative', 'equity', 'fx']
+2026-04-15 14:56:45,106 | INFO | [05_structural] 8750 -> 8750 (+0) settlement_before_trade=80 | bid_gt_ask=120 | mid_price_recomputed=297 | price_out_of_range=150 | notional_negative=40 | rating_default_contradiction=112
+2026-04-15 14:56:45,109 | INFO | [06_business_ranges] 8750 -> 8750 (+0) country_risk_out=0 | volatility_30d_out=0 | default_flag_invalid=0 | quantity_non_positive=0
+2026-04-15 14:56:45,664 | INFO | [07_outliers] 8750 -> 8750 (+0) iqr_notional_eur=1018 | iqr_volatility_30d=0 | iqr_volume_j=0 | iforest_flagged=151
+2026-04-15 14:56:45,727 | INFO | [08_missing] 8750 -> 8750 (+0) bid=0 | ask=0 | mid_price=0 | price=0 | notional_eur=0 | quantity=0 | volume_j=0 | volatility_30d=1199 | country_risk=0 | credit_rating=1268 | sector=0 | default_flag=0 | trade_id_dropped=0 | settlement_date_recomputed=0
+2026-04-15 14:56:45,731 | INFO | [08b_finalize] 8750 -> 8750 (+0) bid_gt_ask_after_impute=0 | price_reclipped=0
+2026-04-15 14:56:45,776 | INFO | [09_pseudonymisation] 8750 -> 8750 (+0) counterparty_name=hashed_and_dropped | trader_id=hashed_and_dropped
+2026-04-15 14:56:45,784 | INFO | [QUALITY] completeness 0.9934 -> 0.9991 | DQS = 99.95
+2026-04-15 14:56:45,910 | INFO | Dataset nettoye sauvegarde : C:\Users\bozue\Desktop\Cours\s8\data-cleansing\tradecleanse\data\tradecleanse_clean.csv
+2026-04-15 14:56:45,910 | INFO | Shape finale : (8750, 25)
+2026-04-15 14:56:45,917 | INFO | [QUALITY] completeness 0.9934 -> 0.9991 | DQS = 99.95

@@ -1,0 +1,166 @@
+{
+  "before": {
+    "rows": 10150,
+    "cols": 21,
+    "missing_cells": 1402,
+    "completeness": 0.9934,
+    "duplicate_trade_ids": 1400
+  },
+  "after": {
+    "rows": 8750,
+    "cols": 25,
+    "missing_cells": 205,
+    "completeness": 0.9991,
+    "duplicate_trade_ids": 0
+  },
+  "data_quality_score": 99.95,
+  "steps": [
+    {
+      "name": "01_sentinelles",
+      "rows_before": 10150,
+      "rows_after": 10150,
+      "details": {
+        "nan_total": 2831,
+        "replaced": 1429
+      }
+    },
+    {
+      "name": "02_doublons",
+      "rows_before": 10150,
+      "rows_after": 8750,
+      "details": {
+        "exact": 1400,
+        "trade_id_dupes": 0
+      }
+    },
+    {
+      "name": "03_types",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "trade_date": 0,
+        "settlement_date": 0,
+        "bid": 0,
+        "ask": 0,
+        "mid_price": 0,
+        "price": 0,
+        "notional_eur": 0,
+        "quantity": 0,
+        "volume_j": 0,
+        "volatility_30d": 1199,
+        "country_risk": 0,
+        "default_flag": 0
+      }
+    },
+    {
+      "name": "04_asset_class",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "non_mapped_to_nan": 205,
+        "distinct": [
+          "bond",
+          "derivative",
+          "equity",
+          "fx"
+        ]
+      }
+    },
+    {
+      "name": "05_structural",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "settlement_before_trade": 80,
+        "bid_gt_ask": 120,
+        "mid_price_recomputed": 297,
+        "price_out_of_range": 150,
+        "notional_negative": 40,
+        "rating_default_contradiction": 112
+      }
+    },
+    {
+      "name": "06_business_ranges",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "country_risk_out": 0,
+        "volatility_30d_out": 0,
+        "default_flag_invalid": 0,
+        "quantity_non_positive": 0
+      }
+    },
+    {
+      "name": "07_outliers",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "iqr_notional_eur": 1018,
+        "iqr_volatility_30d": 0,
+        "iqr_volume_j": 0,
+        "iforest_flagged": 151
+      }
+    },
+    {
+      "name": "08_missing",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "bid": 0,
+        "ask": 0,
+        "mid_price": 0,
+        "price": 0,
+        "notional_eur": 0,
+        "quantity": 0,
+        "volume_j": 0,
+        "volatility_30d": 1199,
+        "country_risk": 0,
+        "credit_rating": 1268,
+        "sector": 0,
+        "default_flag": 0,
+        "trade_id_dropped": 0,
+        "settlement_date_recomputed": 0
+      }
+    },
+    {
+      "name": "08b_finalize",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "bid_gt_ask_after_impute": 0,
+        "price_reclipped": 0
+      }
+    },
+    {
+      "name": "09_pseudonymisation",
+      "rows_before": 8750,
+      "rows_after": 8750,
+      "details": {
+        "counterparty_name": "hashed_and_dropped",
+        "trader_id": "hashed_and_dropped"
+      }
+    }
+  ],
+  "column_lineage": {
+    "isin": "Bloomberg",
+    "price": "Bloomberg",
+    "bid": "Bloomberg",
+    "ask": "Bloomberg",
+    "mid_price": "Bloomberg",
+    "volume_j": "Bloomberg",
+    "volatility_30d": "Bloomberg",
+    "trade_id": "Murex",
+    "counterparty_id": "Murex",
+    "trade_date": "Murex",
+    "settlement_date": "Murex",
+    "asset_class": "Murex",
+    "notional_eur": "Murex",
+    "quantity": "Murex",
+    "trader_id": "Murex",
+    "counterparty_name": "Refinitiv",
+    "credit_rating": "Refinitiv",
+    "default_flag": "Refinitiv",
+    "sector": "Refinitiv",
+    "country_risk": "Refinitiv"
+  }
+}

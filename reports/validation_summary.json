@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "evaluated_expectations": 26,
+  "successful_expectations": 26,
+  "unsuccessful_expectations": 0,
+  "success_percent": 100.0,
+  "failed_expectations": [],
+  "data_docs_urls": [
+    "file://C:\\Users\\bozue\\Desktop\\Cours\\s8\\data-cleansing\\tradecleanse\\gx\\uncommitted/data_docs/local_site/index.html"
+  ]
+}
