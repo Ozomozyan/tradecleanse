@@ -1,5 +1,5 @@
-# TradeCleanse — Projet de fin de module
-## DCLE821 — Atelier Data Cleansing | EPSI Mastère Expert IA 2025-2026
+# TradeCleanse - Projet de fin de module
+## DCLE821 - Atelier Data Cleansing | EPSI Mastère Expert IA 2025-2026
 ### Client fictif : QuantAxis Capital (Hedge Fund — 2,3 Mds EUR d'actifs)
 
 ---
@@ -203,13 +203,3 @@ Toute correction doit être justifiée par une règle métier, pas seulement sta
 
 ---
 
-## Référence réglementaire
-
-**BCBS 239** — Principes pour l'agrégation des données de risque et le reporting
-Texte officiel : https://www.bis.org/publ/bcbs239.pdf (gratuit, 32 pages)
-
-Principes à couvrir dans votre note :
-- Principe 2 : Exactitude et intégrité
-- Principe 3 : Complétude
-- Principe 6 : Adaptabilité
-- Principe 8 : Exactitude (reporting)
